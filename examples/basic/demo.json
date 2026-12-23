@@ -1,0 +1,14 @@
+{
+  "title": "One click, one zoom",
+  "serve": "../app",
+  "viewport": { "width": 1280, "height": 720 },
+  "scale": 2,
+  "output": { "width": 1280, "height": 720 },
+  "clock": "2027-03-15T09:30:00Z",
+  "seed": 7,
+  "scenes": [
+    { "id": "open", "steps": [
+      { "id": "press-new", "action": "click", "selector": "[data-testid=new-invoice]", "hold": 1.6 }
+    ] }
+  ]
+}

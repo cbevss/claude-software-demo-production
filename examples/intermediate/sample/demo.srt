@@ -1,0 +1,29 @@
+1
+00:00:00,834 --> 00:00:04,031
+Send an invoice in under a minute.
+
+2
+00:00:04,419 --> 00:00:06,374
+Start a new invoice.
+
+3
+00:00:06,375 --> 00:00:07,916
+Add the client
+
+4
+00:00:08,933 --> 00:00:10,474
+and the amount.
+
+5
+00:00:10,474 --> 00:00:11,602
+Create it.
+
+6
+00:00:14,087 --> 00:00:17,697
+When money arrives, one click marks it
+paid.
+
+7
+00:00:17,699 --> 00:00:20,068
+Your totals update at once.
+

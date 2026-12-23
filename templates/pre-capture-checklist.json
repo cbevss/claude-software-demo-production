@@ -1,0 +1,13 @@
+{
+  "items": [
+    { "id": "build", "text": "Recording a frozen local or staging build, not production", "required": true, "done": false },
+    { "id": "seed", "text": "Database or fixtures reset to the demo seed", "required": true, "done": false },
+    { "id": "flags", "text": "Feature flags, plan tier and permissions match what is being sold", "required": true, "done": false },
+    { "id": "notifications", "text": "Operating system notifications and do-not-disturb set (desktop capture)", "required": true, "desktop_only": true, "done": false },
+    { "id": "profile", "text": "Fresh browser or OS profile: no extensions, bookmarks, history or saved logins", "required": true, "desktop_only": true, "done": false },
+    { "id": "desktop", "text": "Clean desktop, taskbar or dock hidden, other apps closed (desktop capture)", "required": true, "desktop_only": true, "done": false },
+    { "id": "rights", "text": "Every name, logo, photo and track on screen is fictional or licensed", "required": true, "done": false },
+    { "id": "claims", "text": "Every speed, saving or capability shown or said is true of the shipping product", "required": true, "done": false },
+    { "id": "banners", "text": "Cookie banners, onboarding tours and update prompts dismissed or disabled", "required": false, "done": false }
+  ]
+}

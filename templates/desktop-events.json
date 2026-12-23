@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "title": "Desktop take, logged by hand. Positions are capture pixels because scale is 1",
+  "viewport": { "width": 2560, "height": 1440 },
+  "scale": 1,
+  "frame": { "width": 2560, "height": 1440 },
+  "output": { "width": 1280, "height": 720 },
+  "fps": 30,
+  "duration": 14.0,
+  "max_zoom": 2.0,
+  "cursor": [],
+  "events": [
+    { "kind": "step", "step": "open", "t": 1.0, "t_end": 5.0, "narration": "Say what the click does." },
+    { "kind": "click", "step": "open", "t": 3.2, "x": 640, "y": 410, "rect": [560, 380, 160, 60] },
+    { "kind": "callout", "step": "result", "t": 6.5, "t_end": 8.5, "text": "Name the result", "rect": [1500, 700, 420, 120] }
+  ]
+}

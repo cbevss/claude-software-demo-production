@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Tallyfern - invoices</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { font: 15px/1.4 system-ui, "Segoe UI", sans-serif; color: #1b2230; background: #f4f6fa; display: flex; height: 100vh; overflow: hidden; }
+  nav { width: 200px; background: #16202f; color: #c8d2e6; padding: 20px 14px; }
+  nav h1 { font-size: 19px; color: #fff; margin-bottom: 22px; }
+  nav div { padding: 8px 10px; border-radius: 6px; }
+  nav .on { background: #27374f; color: #fff; }
+  main { flex: 1; padding: 24px 30px; }
+  header { display: flex; gap: 12px; align-items: center; margin-bottom: 18px; }
+  header h2 { font-size: 22px; margin-right: auto; }
+  input, select { font: inherit; border: 1px solid #cbd3e1; border-radius: 6px; padding: 8px 10px; background: #fff; }
+  button { font: inherit; border: 0; border-radius: 6px; padding: 9px 14px; background: #3457d5; color: #fff; cursor: pointer; }
+  button.quiet { background: #e5eaf5; color: #1b2230; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 18px; }
+  .card { background: #fff; border: 1px solid #e1e6f0; border-radius: 10px; padding: 14px 16px; }
+  .card small { color: #66728a; display: block; }
+  .card b { font-size: 24px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid #e1e6f0; }
+  th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid #eef1f7; }
+  th { color: #66728a; font-weight: 600; font-size: 13px; }
+  .pill { font-size: 12px; padding: 2px 9px; border-radius: 20px; background: #fdecc8; }
+  .pill.paid { background: #d4f1dd; }
+  .pill.overdue { background: #fbdcdc; }
+  dialog { border: 0; border-radius: 12px; padding: 22px; width: 380px; margin: auto; box-shadow: 0 20px 60px #0004; }
+  dialog label { display: block; margin: 10px 0 4px; color: #66728a; }
+  dialog input { width: 100%; }
+  dialog menu { display: flex; justify-content: flex-end; gap: 8px; margin-top: 18px; padding: 0; }
+  #toast { position: fixed; right: 24px; bottom: 24px; background: #16202f; color: #fff; padding: 12px 18px; border-radius: 8px; display: none; }
+</style>
+</head>
+<body>
+<nav><h1>Tallyfern</h1><div class="on">Invoices</div><div>Clients</div><div>Reports</div><div>Settings</div></nav>
+<main>
+  <header>
+    <h2>Invoices</h2>
+    <input id="search" type="search" placeholder="Search client" aria-label="Search client">
+    <button id="new" data-testid="new-invoice">New invoice</button>
+  </header>
+  <section class="cards">
+    <div class="card"><small>Outstanding</small><b id="outstanding"></b></div>
+    <div class="card"><small>Overdue</small><b id="overdue"></b></div>
+    <div class="card"><small>Paid this month</small><b id="paid"></b></div>
+  </section>
+  <table>
+    <thead><tr><th>Number</th><th>Client</th><th>Due</th><th>Amount</th><th>Status</th><th></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</main>
+<dialog id="dialog">
+  <h3>New invoice</h3>
+  <label for="client">Client</label><input id="client" autocomplete="off">
+  <label for="amount">Amount (GBP)</label><input id="amount" inputmode="decimal" autocomplete="off">
+  <menu><button class="quiet" id="cancel">Cancel</button><button id="create">Create invoice</button></menu>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="seed.js"></script>
+<script>
+  // All state comes from seed.js, so every take starts identically.
+  const invoices = window.SEED.invoices.map((row) => ({ ...row }));
+  const money = (v) => v.toLocaleString('en-GB', { style: 'currency', currency: 'GBP' });
+  const sum = (status) => invoices.filter((i) => i.status === status).reduce((t, i) => t + i.amount, 0);
+  const $ = (id) => document.getElementById(id);
+
+  function render() {
+    const query = $('search').value.toLowerCase();
+    $('rows').innerHTML = invoices.filter((i) => i.client.toLowerCase().includes(query)).map((i) => `
+      <tr data-testid="row-${i.number}"><td>${i.number}</td><td>${i.client}</td><td>${i.due}</td><td>${money(i.amount)}</td>
+      <td><span class="pill ${i.status.toLowerCase()}">${i.status}</span></td>
+      <td>${i.status === 'Paid' ? '' : `<button class="quiet" data-pay="${i.number}">Mark paid</button>`}</td></tr>`).join('');
+    $('outstanding').textContent = money(sum('Open') + sum('Overdue'));
+    $('overdue').textContent = money(sum('Overdue'));
+    $('paid').textContent = money(sum('Paid'));
+  }
+  function toast(text) {
+    $('toast').textContent = text;
+    $('toast').style.display = 'block';
+    setTimeout(() => { $('toast').style.display = 'none'; }, 2600);
+  }
+  $('search').addEventListener('input', render);
+  $('new').addEventListener('click', () => $('dialog').showModal());
+  $('cancel').addEventListener('click', () => $('dialog').close());
+  $('create').addEventListener('click', () => {
+    const client = $('client').value.trim();
+    const amount = Number($('amount').value);
+    if (!client || !(amount > 0)) return;
+    const number = `TF-${1048 + invoices.length - window.SEED.invoices.length}`;
+    invoices.unshift({ number, client, amount, due: window.SEED.newDue, status: 'Open' });
+    $('dialog').close();
+    render();
+    toast(`${number} created for ${client}`);
+  });
+  $('rows').addEventListener('click', (event) => {
+    const number = event.target.dataset.pay;
+    if (!number) return;
+    invoices.find((i) => i.number === number).status = 'Paid';
+    render();
+    toast(`${number} marked as paid`);
+  });
+  render();
+</script>
+</body>
+</html>

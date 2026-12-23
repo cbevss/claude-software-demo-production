@@ -1,0 +1,32 @@
+{
+  "title": "Replace with the promise the demo proves",
+  "url": "http://localhost:3000/",
+  "ready": "[data-testid=app-ready]",
+  "viewport": { "width": 1280, "height": 720 },
+  "scale": 2,
+  "fps": 30,
+  "output": { "width": 1280, "height": 720 },
+  "max_zoom": 2.0,
+  "clock": "2027-03-15T09:30:00Z",
+  "locale": "en-GB",
+  "timezone": "Europe/London",
+  "color_scheme": "light",
+  "narration_wpm": 145,
+  "budget_seconds": 45,
+  "first_value_by": 12,
+  "seed": 1,
+  "scenes": [
+    { "id": "hook", "steps": [
+      { "id": "promise", "action": "wait", "seconds": 2.0,
+        "narration": "One sentence naming the result the viewer wants." }
+    ] },
+    { "id": "proof", "steps": [
+      { "id": "do-it", "action": "click", "selector": "[data-testid=primary-action]", "hold": 1.0, "value": true,
+        "narration": "Say what it does for them.",
+        "callout": { "selector": "[data-testid=result]", "text": "Name the result", "seconds": 2.0 } }
+    ] },
+    { "id": "close", "steps": [
+      { "id": "next-step", "action": "wait", "seconds": 2.5, "narration": "Tell them what to do next." }
+    ] }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "title": "Raise an invoice in Tallyfern, vertical cut",
+  "serve": "../app",
+  "viewport": {
+    "width": 1280,
+    "height": 720
+  },
+  "scale": 3,
+  "output": {
+    "width": 720,
+    "height": 1280
+  },
+  "max_zoom": 2.0,
+  "clock": "2027-03-15T09:30:00Z",
+  "locale": "en-GB",
+  "timezone": "Europe/London",
+  "narration_wpm": 145,
+  "budget_seconds": 40,
+  "first_value_by": 15,
+  "seed": 11,
+  "scenes": [
+    {
+      "id": "promise",
+      "steps": [
+        {
+          "id": "hook",
+          "action": "wait",
+          "seconds": 1.5,
+          "narration": "Send an invoice in under a minute.",
+          "callout": {
+            "selector": ".card:has(#outstanding)",
+            "text": "What you are owed",
+            "seconds": 1.8
+          }
+        }
+      ]
+    },
+    {
+      "id": "create",
+      "steps": [
+        {
+          "id": "new",
+          "action": "click",
+          "selector": "[data-testid=new-invoice]",
+          "hold": 0.4,
+          "narration": "Start a new invoice."
+        },
+        {
+          "id": "client",
+          "action": "type",
+          "selector": "#client",
+          "text": "Ashgrove Pottery",
+          "hold": 0.3,
+          "narration": "Add the client"
+        },
+        {
+          "id": "amount",
+          "action": "type",
+          "selector": "#amount",
+          "text": "1250",
+          "hold": 0.3,
+          "narration": "and the amount."
+        },
+        {
+          "id": "create",
+          "action": "click",
+          "selector": "#create",
+          "hold": 0.6,
+          "value": true,
+          "narration": "Create it.",
+          "callout": {
+            "selector": "[data-testid=row-TF-1048] td:first-child + td",
+            "text": "Numbered for you",
+            "seconds": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "get-paid",
+      "steps": [
+        {
+          "id": "paid",
+          "action": "click",
+          "selector": "[data-testid=row-TF-1045] button",
+          "zoom": false,
+          "hold": 1.4,
+          "narration": "When money arrives, one click marks it paid."
+        },
+        {
+          "id": "result",
+          "action": "wait",
+          "seconds": 1.5,
+          "narration": "Your totals update at once.",
+          "callout": {
+            "selector": "#paid",
+            "text": "Always current",
+            "seconds": 1.8
+          }
+        }
+      ]
+    }
+  ]
+}
